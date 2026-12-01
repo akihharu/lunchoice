@@ -11,8 +11,7 @@ RUN apt-get update -qq && apt-get install -y \
   libvips \
   libvips-dev
 
-ENV RAILS_ENV="development" \
-    BUNDLE_PATH="/usr/local/bundle" \
+ENV BUNDLE_PATH="/usr/local/bundle" \
     BUNDLE_JOBS=4 \
     BUNDLE_RETRY=3
 

@@ -2,8 +2,11 @@
 require 'spec_helper'
 ENV['RAILS_ENV'] ||= 'test'
 require_relative '../config/environment'
-# Prevent database truncation if the environment is production
-abort("The Rails environment is running in production mode!") if Rails.env.production?
+# Ensure tests run only in the test environment and database
+abort("RSpec must run in the test environment!") unless Rails.env.test?
+
+abort("RSpec must use the lunchoice_test database!") unless ActiveRecord::Base.connection_db_config.database == 'lunchoice_test'
+
 require 'rspec/rails'
 
 Rails.application.routes.routes.to_a
