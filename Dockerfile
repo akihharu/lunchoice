@@ -8,7 +8,6 @@ RUN apt-get update -qq && apt-get install -y \
   libpq-dev \
   nodejs \
   npm \
-  yarn \
   libvips \
   libvips-dev
 
