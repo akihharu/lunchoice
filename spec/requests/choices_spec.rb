@@ -15,5 +15,19 @@ RSpec.describe "Choices", type: :request do
 
       expect(response).to redirect_to(choices_path)
     end
+
+    it "選択時点の大カテゴリが正しく保存されること" do
+      user = create(:user)
+      dish = create(:dish, name: "カツ丼",
+                          cuisine: "和食", main_dish: "米")
+    
+      sign_in user
+    
+      post choices_path, params: { dish_id: dish.id }
+    
+      choice = user.choices.find_by!(dish: dish)
+    
+      expect(choice.cuisin_at_choice).to eq("和食")
+    end
   end
 end
