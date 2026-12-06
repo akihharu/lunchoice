@@ -44,7 +44,7 @@ RSpec.describe "Choices", type: :request do
       expect(choice.main_dish_at_choice).to eq("米")
     end
   end
-  
+
   describe "GET /choices" do
     it "料理ごとの選択回数が正しく集計されること" do
       user = create(:user)
@@ -70,6 +70,41 @@ RSpec.describe "Choices", type: :request do
       chart_counts = response.body.match(/data:\s*(\[\d+(?:,\s*\d+)*\])/)[1]
 
       expect(JSON.parse(chart_counts)).to contain_exactly(3, 1)
+    end
+
+    it "グラフの料理名と選択回数が正しく対応していること" do
+      user = create(:user)
+    
+      katsudon = create(:dish, name: "カツ丼",
+                              cuisine: "和食", main_dish: "米")
+    
+      udon = create(:dish, name: "うどん",
+                          cuisine: "和食", main_dish: "麺")
+    
+      sign_in user
+    
+      3.times do
+        post choices_path, params: { dish_id: katsudon.id }
+      end
+    
+      post choices_path, params: { dish_id: udon.id }
+    
+      get choices_path
+    
+      expect(response).to have_http_status(:success)
+    
+      chart_labels = JSON.parse(
+        response.body.match(/labels:\s*(\[[^\]]*\])/)[1]
+      )
+    
+      chart_counts = JSON.parse(
+        response.body.match(/data:\s*(\[\d+(?:,\s*\d+)*\])/)[1]
+      )
+    
+      expect(chart_labels.zip(chart_counts).to_h).to eq({
+        "カツ丼" => 3,
+        "うどん" => 1
+      })
     end
   end
 end
