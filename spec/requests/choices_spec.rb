@@ -106,5 +106,18 @@ RSpec.describe "Choices", type: :request do
         "うどん" => 1
       })
     end
+
+    it "食事履歴がない場合に適切なメッセージが表示されること" do
+      user = create(:user)
+    
+      sign_in user
+    
+      get choices_path
+    
+      expect(response).to have_http_status(:success)
+      expect(response.body).to include("まだランチの記録がありません。")
+      expect(response.body).to include("記録が増えるとここにグラフが表示されます")
+      expect(response.body).not_to include('<canvas id="lunchChart"')
+    end
   end
 end
