@@ -51,8 +51,8 @@
 
       if (typeof Chart === 'undefined') return;
 
-      const existing = Chart.getChart(canvas);
-      if (existing) existing.destroy();
+      const existingChart = Chart.getChart(canvas);
+      if (existingChart) existingChart.destroy();
 
       new Chart(canvas, {
         type: 'pie',
