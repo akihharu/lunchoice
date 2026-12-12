@@ -7,11 +7,11 @@
     <div class="category-group">
       <h3>1. 大カテゴリ</h3>
       <% ['和食', '洋食', '中華'].each do |cuisine| %>
-        <% id = "cuisine_#{cuisine}" %> 
+        <% radio_id = "cuisine_#{cuisine}" %> 
         
-        <%= radio_button_tag :cuisine, cuisine, false, id: id, class: "cuisine-radio" %>
+        <%= radio_button_tag :cuisine, cuisine, false, id: radio_id, class: "cuisine-radio" %>
         
-        <label for="<%= id %>" class="radio-label">
+        <label for="<%= radio_id %>" class="radio-label">
           <%= cuisine %>
         </label>
       <% end %>
@@ -20,11 +20,11 @@
     <div class="category-group">
       <h3>2. 主食</h3>
       <% ['米', '麺', 'その他'].each do |main_dish| %>
-        <% id = "main_dish_#{main_dish}" %> 
+        <% radio_id = "main_dish_#{main_dish}" %> 
     
-        <%= radio_button_tag :main_dish, main_dish, false, id: id, class: "main-dish-radio" %>
+        <%= radio_button_tag :main_dish, main_dish, false, id: radio_id, class: "main-dish-radio" %>
         
-        <label for="<%= id %>" class="radio-label <%= 'option-disabled' if main_dish == 'その他' %>">
+        <label for="<%= radio_id %>" class="radio-label <%= 'option-disabled' if main_dish == 'その他' %>">
           <%= main_dish %>
         </label>
       <% end %>
