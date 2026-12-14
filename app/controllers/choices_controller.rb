@@ -8,10 +8,10 @@ class ChoicesController < ApplicationController
     
     if dish_choice_counts.present?
       @chart_labels = dish_choice_counts.keys
-      @chart_data = dish_choice_counts.values
+      @chart_counts = dish_choice_counts.values
     else
       @chart_labels = []
-      @chart_data = []
+      @chart_counts = []
     end
   end
 
