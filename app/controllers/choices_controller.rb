@@ -7,10 +7,10 @@ class ChoicesController < ApplicationController
     dish_choice_counts = current_user.choices.joins(:dish).group("dishes.name").count
     
     if dish_choice_counts.present?
-      @chart_labels = dish_choice_counts.keys
+      @chart_dish_names = dish_choice_counts.keys
       @chart_counts = dish_choice_counts.values
     else
-      @chart_labels = []
+      @chart_dish_names = []
       @chart_counts = []
     end
   end
