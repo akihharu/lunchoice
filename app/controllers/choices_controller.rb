@@ -22,7 +22,7 @@ class ChoicesController < ApplicationController
     dish = Dish.find(params[:dish_id])
     @choice = current_user.choices.build(
       dish: dish,
-      cuisin_at_choice: dish.cuisine,
+      cuisine_at_choice: dish.cuisine,
       main_dish_at_choice: dish.main_dish,
     )
 

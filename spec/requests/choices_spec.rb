@@ -27,7 +27,7 @@ RSpec.describe "Choices", type: :request do
 
       choice = user.choices.find_by!(dish: dish)
 
-      expect(choice.cuisin_at_choice).to eq("和食")
+      expect(choice.cuisine_at_choice).to eq("和食")
     end
 
     it "選択時点の主食カテゴリが正しく保存されること" do
