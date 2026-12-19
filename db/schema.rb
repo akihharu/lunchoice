@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_18_143328) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_19_125916) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -46,7 +46,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_18_143328) do
     t.bigint "user_id", null: false
     t.bigint "dish_id", null: false
     t.string "cuisine_at_choice"
-    t.string "main_dish_at_choice"
+    t.string "staple_food_at_choice"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["dish_id"], name: "index_choices_on_dish_id"
@@ -56,7 +56,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_18_143328) do
   create_table "dishes", force: :cascade do |t|
     t.string "name"
     t.string "cuisine"
-    t.string "main_dish"
+    t.string "staple_food"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end

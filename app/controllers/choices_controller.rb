@@ -23,7 +23,7 @@ class ChoicesController < ApplicationController
     @choice = current_user.choices.build(
       dish: dish,
       cuisine_at_choice: dish.cuisine,
-      main_dish_at_choice: dish.main_dish,
+      staple_food_at_choice: dish.staple_food,
     )
 
     if @choice.save

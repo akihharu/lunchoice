@@ -19,13 +19,13 @@
     
     <div class="category-group">
       <h3>2. 主食</h3>
-      <% ['米', '麺', 'その他'].each do |main_dish| %>
-        <% radio_id = "main_dish_#{main_dish}" %>
-    
-        <%= radio_button_tag :main_dish, main_dish, false, id: radio_id, class: "main-dish-radio" %>
-        
-        <label for="<%= radio_id %>" class="radio-label <%= 'option-disabled' if main_dish == 'その他' %>">
-          <%= main_dish %>
+      <% ['米', '麺', 'その他'].each do |staple_food| %>
+        <% radio_id = "staple_food_#{staple_food}" %>
+
+        <%= radio_button_tag :staple_food, staple_food, false, id: radio_id, class: "staple-food-radio" %>
+
+        <label for="<%= radio_id %>" class="radio-label <%= 'option-disabled' if staple_food == 'その他' %>">
+          <%= staple_food %>
         </label>
       <% end %>
     </div>
@@ -42,16 +42,16 @@ document.addEventListener('DOMContentLoaded', initializeChoiceSelection);
 
 function initializeChoiceSelection() {
   const cuisineRadios = document.querySelectorAll('.cuisine-radio');
-  const otherMainDishLabel = document.querySelector('.option-disabled');
-  const otherMainDishInput = document.querySelector('#main_dish_その他');
-  const mainDishRadios = document.querySelectorAll('.main-dish-radio');
+  const otherStapleFoodLabel = document.querySelector('.option-disabled');
+  const otherStapleFoodInput = document.querySelector('#staple_food_その他');
+  const stapleFoodRadios = document.querySelectorAll('.staple-food-radio');
   const submitButton = document.querySelector('.btn-submit');    
 
   function checkFormValidity() {
     let cuisineSelected = Array.from(cuisineRadios).some(radio => radio.checked);
-    let mainDishSelected = Array.from(mainDishRadios).some(radio => radio.checked);
+    let stapleFoodSelected = Array.from(stapleFoodRadios).some(radio => radio.checked);
 
-    if (cuisineSelected && mainDishSelected) {
+    if (cuisineSelected && stapleFoodSelected) {
       submitButton.disabled = false;
       submitButton.style.opacity = '1.0';
     } else {
@@ -62,25 +62,25 @@ function initializeChoiceSelection() {
   
   function handleChukaDisable(radio) {
     if (radio.value === '中華' && radio.checked) {
-      if (otherMainDishInput) {
-        otherMainDishInput.disabled = true;
+      if (otherStapleFoodInput) {
+        otherStapleFoodInput.disabled = true;
       }
-      if (otherMainDishLabel) {
-        otherMainDishLabel.style.opacity = '0.5';
-        otherMainDishLabel.style.pointerEvents = 'none';
-        otherMainDishLabel.style.cursor = 'not-allowed';
+      if (otherStapleFoodLabel) {
+        otherStapleFoodLabel.style.opacity = '0.5';
+        otherStapleFoodLabel.style.pointerEvents = 'none';
+        otherStapleFoodLabel.style.cursor = 'not-allowed';
       }
-      if (otherMainDishInput && otherMainDishInput.checked) {
-        otherMainDishInput.checked = false;
+      if (otherStapleFoodInput && otherStapleFoodInput.checked) {
+        otherStapleFoodInput.checked = false;
       }
     } else {
-      if (otherMainDishInput) {
-        otherMainDishInput.disabled = false;
+      if (otherStapleFoodInput) {
+        otherStapleFoodInput.disabled = false;
       }
-      if (otherMainDishLabel) {
-        otherMainDishLabel.style.opacity = '1.0';
-        otherMainDishLabel.style.pointerEvents = 'auto';
-        otherMainDishLabel.style.cursor = 'pointer';
+      if (otherStapleFoodLabel) {
+        otherStapleFoodLabel.style.opacity = '1.0';
+        otherStapleFoodLabel.style.pointerEvents = 'auto';
+        otherStapleFoodLabel.style.cursor = 'pointer';
       }
     }
   }
@@ -92,7 +92,7 @@ function initializeChoiceSelection() {
     });
   });
   
-  mainDishRadios.forEach(radio => {
+  stapleFoodRadios.forEach(radio => {
     radio.addEventListener('change', checkFormValidity);
   });
 

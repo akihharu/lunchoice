@@ -4,10 +4,10 @@ one:
   user: one
   dish: one
   cuisine_at_choice: MyString
-  main_dish_at_choice: MyString
+  staple_food_at_choice: MyString
 
 two:
   user: two
   dish: two
   cuisine_at_choice: MyString
-  main_dish_at_choice: MyString
+  staple_food_at_choice: MyString

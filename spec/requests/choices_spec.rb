@@ -5,7 +5,7 @@ RSpec.describe "Choices", type: :request do
     it "ログインユーザーが選択した料理を記録できること" do
       user = create(:user)
       dish = create(:dish, name: "カツ丼",
-                          cuisine: "和食", main_dish: "米")
+                          cuisine: "和食", staple_food: "米")
 
       sign_in user
 
@@ -19,7 +19,7 @@ RSpec.describe "Choices", type: :request do
     it "選択時点の大カテゴリが正しく保存されること" do
       user = create(:user)
       dish = create(:dish, name: "カツ丼",
-                          cuisine: "和食", main_dish: "米")
+                          cuisine: "和食", staple_food: "米")
 
       sign_in user
 
@@ -33,7 +33,7 @@ RSpec.describe "Choices", type: :request do
     it "選択時点の主食カテゴリが正しく保存されること" do
       user = create(:user)
       dish = create(:dish, name: "カツ丼",
-                          cuisine: "和食", main_dish: "米")
+                          cuisine: "和食", staple_food: "米")
 
       sign_in user
 
@@ -41,7 +41,7 @@ RSpec.describe "Choices", type: :request do
 
       choice = user.choices.find_by!(dish: dish)
 
-      expect(choice.main_dish_at_choice).to eq("米")
+      expect(choice.staple_food_at_choice).to eq("米")
     end
   end
 
@@ -50,10 +50,10 @@ RSpec.describe "Choices", type: :request do
       user = create(:user)
 
       katsudon = create(:dish, name: "カツ丼",
-                              cuisine: "和食", main_dish: "米")
+                              cuisine: "和食", staple_food: "米")
 
       udon = create(:dish, name: "うどん",
-                          cuisine: "和食", main_dish: "麺")
+                          cuisine: "和食", staple_food: "麺")
 
       sign_in user
 
@@ -76,10 +76,10 @@ RSpec.describe "Choices", type: :request do
       user = create(:user)
 
       katsudon = create(:dish, name: "カツ丼",
-                              cuisine: "和食", main_dish: "米")
+                              cuisine: "和食", staple_food: "米")
 
       udon = create(:dish, name: "うどん",
-                          cuisine: "和食", main_dish: "麺")
+                          cuisine: "和食", staple_food: "麺")
 
       sign_in user
 

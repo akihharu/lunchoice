@@ -3,9 +3,9 @@
 one:
   name: MyString
   cuisine: MyString
-  main_dish: MyString
+  staple_food: MyString
 
 two:
   name: MyString
   cuisine: MyString
-  main_dish: MyString
+  staple_food: MyString

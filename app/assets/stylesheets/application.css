@@ -216,7 +216,7 @@ footer {
   border-color: #FF9500;
 }
 .cuisine-radio:checked + label,
-.main-dish-radio:checked + label {
+.staple-food-radio:checked + label {
   background-color: #FF9500;
   color: white;
   border-color: #FF9500;
