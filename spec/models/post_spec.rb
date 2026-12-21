@@ -19,13 +19,13 @@ RSpec.describe Post, type: :model do
   describe ".by_query" do
     it "料理名の一部が一致する投稿のみ取得できること" do
       curry_rice = create(:dish, name: "カレーライス",
-                                  cuisine: "洋食", main_dish: "米")
+                                  cuisine: "洋食", staple_food: "米")
 
       katsu_curry = create(:dish, name: "カツカレー",
-                                   cuisine: "洋食", main_dish: "米")
+                                   cuisine: "洋食", staple_food: "米")
 
       udon = create(:dish, name: "うどん",
-                          cuisine: "和食", main_dish: "麺")
+                          cuisine: "和食", staple_food: "麺")
 
       matching_posts = [curry_rice, katsu_curry].map do |dish|
         post = build(:post, user: user, dish: dish)

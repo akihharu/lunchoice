@@ -3,11 +3,11 @@
 one:
   user: one
   dish: one
-  cuisin_at_choice: MyString
-  main_dish_at_choice: MyString
+  cuisine_at_choice: MyString
+  staple_food_at_choice: MyString
 
 two:
   user: two
   dish: two
-  cuisin_at_choice: MyString
-  main_dish_at_choice: MyString
+  cuisine_at_choice: MyString
+  staple_food_at_choice: MyString
